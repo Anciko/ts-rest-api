@@ -2,7 +2,8 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch ./src/app.ts",
-    "build": "tsc"
+    "build": "tsc",
+    "start": "node dist/app.js" 
   },
   "dependencies": {
     "cors": "^2.8.6",
