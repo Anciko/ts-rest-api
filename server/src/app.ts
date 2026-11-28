@@ -13,7 +13,7 @@ app.use(json())
 app.use(cors());
 
 app.get('/', (req: Request, res: Response) => {
-  res.status(201).json({ message: "Hello WORLD...", data: [] });
+  res.send("Hello MERN");
 })
 app.use('/todos', todoRouter);
 
