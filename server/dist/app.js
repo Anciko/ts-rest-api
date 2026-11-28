@@ -9,6 +9,9 @@ dotenv.config({
 const app = express();
 app.use(json());
 app.use(cors());
+app.get('/', (req, res) => {
+    res.status(201).json({ message: "Hello WORLD...", data: [] });
+});
 app.use('/todos', todoRouter);
 // app.get('/')
 const PORT = process.env.PORT || "4000";
