@@ -1,0 +1,18 @@
+import express, { json } from "express";
+import dotenv from "dotenv";
+import cors from "cors";
+import todoRouter from "./routes/todo.routes.ts";
+import { connectDB } from "./db/index.ts";
+dotenv.config({
+    path: ".env"
+});
+const app = express();
+app.use(json());
+app.use(cors());
+app.use('/todos', todoRouter);
+// app.get('/')
+const PORT = process.env.PORT || "4000";
+app.listen(PORT, () => {
+    connectDB();
+    console.log(`server is running on ${PORT}`);
+});
