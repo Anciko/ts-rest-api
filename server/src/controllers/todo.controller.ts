@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { Todo } from "../models/todo.model.ts";
+import { Todo } from "../models/todo.model.js";
 
 export const createTodo = async (req: Request, res: Response) => {
   try {

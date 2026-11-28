@@ -6,3 +6,4 @@ const todoSchema = new Schema({
     }
 });
 export const Todo = mongoose.model('Todo', todoSchema);
+//# sourceMappingURL=todo.model.js.map

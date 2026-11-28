@@ -1,8 +1,8 @@
 import express, { json } from "express";
 import dotenv from "dotenv";
 import cors from "cors";
-import todoRouter from "./routes/todo.routes.ts";
-import { connectDB } from "./db/index.ts";
+import todoRouter from "./routes/todo.routes.js";
+import { connectDB } from "./db/index.js";
 
 dotenv.config({
   path: ".env"

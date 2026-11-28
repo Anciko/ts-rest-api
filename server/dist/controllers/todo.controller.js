@@ -1,4 +1,4 @@
-import { Todo } from "../models/todo.model.ts";
+import { Todo } from "../models/todo.model.js";
 export const createTodo = async (req, res) => {
     try {
         const { title } = req.body;
@@ -71,3 +71,4 @@ export const deleteTodo = async (req, res) => {
         res.status(500).json({ message: "Something went wrong." });
     }
 };
+//# sourceMappingURL=todo.controller.js.map
