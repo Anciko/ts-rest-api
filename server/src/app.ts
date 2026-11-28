@@ -1,4 +1,4 @@
-import express, { json } from "express";
+import express, { json, type Request, type Response } from "express";
 import dotenv from "dotenv";
 import cors from "cors";
 import todoRouter from "./routes/todo.routes.js";
@@ -12,6 +12,9 @@ const app = express();
 app.use(json())
 app.use(cors());
 
+app.get('/', (req: Request, res: Response) => {
+  res.status(201).json({ message: "Hello WORLD...", data: [] });
+})
 app.use('/todos', todoRouter);
 
 // app.get('/')
