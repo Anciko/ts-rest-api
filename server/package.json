@@ -1,21 +1,20 @@
 {
+  "name": "server",
+  "version": "1.0.0",
+  "description": "",
   "type": "module",
   "scripts": {
-    "dev": "tsx watch ./src/app.ts",
-    "build": "tsc",
-    "start": "node dist/app.js" 
+    "dev": "node --watch ./src/app.ts"
   },
+  "keywords": [],
   "dependencies": {
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
-    "mongoose": "^9.12.1",
-    "@types/cors": "^2.8.19",
-    "@types/express": "^5.0.6",
-    "@types/node": "^26.6.6",
-    "typescript": "^7.0.2"
+    "mongoose": "^9.13.2"
   },
   "devDependencies": {
-    "tsx": "^4.23.15"
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6"
   }
 }

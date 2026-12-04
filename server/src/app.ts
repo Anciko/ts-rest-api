@@ -1,26 +1,23 @@
-import express, { json, type Request, type Response } from "express";
-import dotenv from "dotenv";
-import cors from "cors";
-import todoRouter from "./routes/todo.routes.js";
-import { connectDB } from "./db/index.js";
+import express from "express"
+import cors from "cors"
+import dotenv from "dotenv"
+import { ConnectDB } from "./config/ConnectDB.ts";
+import todoRouter from "./routes/todo.route.ts";
 
-dotenv.config({
-  path: ".env"
-})
+dotenv.config();
 
 const app = express();
-app.use(json())
-app.use(cors());
+const PORT = process.env.PORT || 4000;
 
-app.get('/', (req: Request, res: Response) => {
-  res.send("Hello MERN");
-})
-app.use('/todos', todoRouter);
+app.use(cors())
+app.use(express.json())
+app.use('/todos', todoRouter)
 
-// app.get('/')
+const startServer = async () => {
+    await ConnectDB();
+    app.listen(PORT, () => {
+        console.log(`Server is running on: ${PORT}`);
+    });
+};
 
-const PORT = process.env.PORT || "4000";
-app.listen(PORT, () => {
-  connectDB();
-  console.log(`server is running on ${PORT}`);
-})
+startServer();

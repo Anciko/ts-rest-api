@@ -1,86 +1,93 @@
 import type { Request, Response } from "express";
-import { Todo } from "../models/todo.model.js";
+import { Todo } from "../models/todo.model.ts";
+
+export const getAllTodos = async (req: Request, res: Response) => {
+    try {
+        const todos = await Todo.find()
+        res.status(200).json({
+            data: todos,
+            message: "Todos data fetched successfully."
+        })
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({
+            message: "Internal Server Error."
+        })
+    }
+}
 
 export const createTodo = async (req: Request, res: Response) => {
-  try {
-    const { title } = req.body;
-    console.log(req.body);
-    const newTodo = await Todo.create({
-      title,
-    });
-
-    res.status(201).json({ message: "New Todo Added", data: newTodo });
-  } catch (error) {
-    console.log(error);
-    res.status(500).json({ message: "Something went wrong." });
-  }
-};
-
-export const getTodos = async (req: Request, res: Response) => {
-  try {
-    const todos = await Todo.find();
-    res.status(201).json({ message: "Get All Todos", data: todos });
-  } catch (error) {
-    console.log(error);
-    res.status(500).json({ message: "Something went wrong." });
-  }
-};
-
-export const getTodo = async (req: Request, res: Response) => {
-  try {
-    const { id } = req.params;
-    const todo = await Todo.findById(id);
-
-    if (!todo) {
-      res.status(404).json({ message: "Todo not found." });
-      return;
+    try {
+        const { title } = req.body;
+        const newTodo = await Todo.create({ title })
+        res.status(200).json({
+            data: newTodo,
+            message: "New Todo created successfully."
+        })
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({
+            message: "Internal Server Error."
+        })
     }
-
-    res.status(200).json({ message: "Get Single Todo", data: todo });
-  } catch (error) {
-    console.log(error);
-    res.status(500).json({ message: "Something went wrong." });
-  }
-};
+}
 
 export const updateTodo = async (req: Request, res: Response) => {
-  try {
-    const { id } = req.params;
-    const { title } = req.body;
-
-    if (typeof title !== "string" || !title.trim()) {
-      res.status(400).json({ message: "Title is required." });
-      return;
+    try {
+        const { id } = req.params;
+        const { title } = req.body;
+        const updatedTodo = await Todo.findByIdAndUpdate(id, { title }, { returnDocument: "after", runValidators: true })
+        if (!updatedTodo) {
+            return res.status(404).json({ message: 'Todo not found' });
+        }
+        res.status(200).json({
+            data: updatedTodo,
+            message: "Todo updated successfully."
+        })
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({
+            message: "Internal Server Error."
+        })
     }
+}
 
-    const updatedTodo = await Todo.findByIdAndUpdate(
-      id,
-      { title: title.trim() },
-      { new: true, runValidators: true },
-    );
-
-    if (!updatedTodo) {
-      res.status(404).json({ message: "Todo not found." });
-      return;
+export const getTodo = async (req: Request, res: Response) => {
+    try {
+        const { id } = req.params;
+        const todo = await Todo.findById(id);
+        if (!todo) {
+            return res.status(404).json({ message: 'Todo not found' });
+        }
+        res.status(200).json({
+            data: todo,
+            message: "Todo fetched successfully."
+        })
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({
+            message: "Internal Server Error."
+        })
     }
-
-    res
-      .status(200)
-      .json({ message: "Todo is updated successfully.", data: updatedTodo });
-  } catch (error) {
-    console.log(error);
-    res.status(500).json({ message: "Something went wrong." });
-  }
-};
+}
 
 export const deleteTodo = async (req: Request, res: Response) => {
-  try {
-    const { id } = req.params;
-    await Todo.findByIdAndDelete(id);
+    try {
+        const { id } = req.params;
+        const deletedTodo = await Todo.findByIdAndDelete(id)
 
-    res.status(201).json({ message: "Todo is deleted successfully." });
-  } catch (error) {
-    console.log(error);
-    res.status(500).json({ message: "Something went wrong." });
-  }
-};
+        if (!deletedTodo) {
+            return res.status(404).json({ message: 'Todo not found' });
+        }
+
+        res.status(200).json({
+            data: deletedTodo,
+            message: "Todo deleted successfully."
+        })
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({
+            message: "Internal Server Error."
+        })
+    }
+}

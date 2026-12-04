@@ -1,10 +1,10 @@
-import mongoose, { Schema } from "mongoose";
+import mongoose from "mongoose";
 
-const todoSchema = new Schema({
-  title: {
-    type: String,
-    required: true
-  }
-})
+const todoSchema = new mongoose.Schema({
+    title: {
+        type: String,
+        require: true
+    }
+});
 
-export const Todo = mongoose.model('Todo', todoSchema)
+export const Todo = mongoose.model("Todo", todoSchema)
