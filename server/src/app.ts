@@ -4,6 +4,7 @@ import dotenv from "dotenv"
 import { ConnectDB } from "./config/ConnectDB.ts";
 import todoRouter from "./routes/todo.route.ts";
 import authRouter from "./routes/auth.route.ts";
+import errorHandler from "./middleware/errorHandler.ts";
 
 dotenv.config();
 
@@ -15,6 +16,9 @@ app.use(express.json())
 app.use('/user', authRouter)
 app.use('/todos', todoRouter)
 
+app.use(errorHandler)
+
+// app.use(errorHandler)
 const startServer = async () => {
     await ConnectDB();
     app.listen(PORT, () => {

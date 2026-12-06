@@ -1,6 +1,6 @@
-import mongoose from "mongoose";
+import  mongoose, { Schema } from "mongoose";
 
-const todoSchema = new mongoose.Schema({
+const todoSchema = new Schema({
     title: {
         type: String,
         required: true
